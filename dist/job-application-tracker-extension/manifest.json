@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application Tracker",
+  "description": "Track job applications from email and recruiting websites with local, configurable parsing rules.",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "storage", "scripting", "downloads", "alarms", "notifications", "tabs"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "action": {
+    "default_title": "Job Tracker",
+    "default_popup": "src/popup.html"
+  },
+  "icons": {
+    "128": "src/icon.svg"
+  },
+  "options_page": "src/options.html",
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["src/parser.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Tracker Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Job Tracker Settings</h1>
+        <p>Configure account labels, supported sites, and parsing terms. Data stays in browser storage.</p>
+      </header>
+
+      <section class="panel">
+        <h2>General</h2>
+        <label class="switchRow">
+          <input id="autoSave" type="checkbox">
+          Save detected applications automatically
+        </label>
+        <label class="switchRow">
+          <input id="scanEverywhere" type="checkbox">
+          Scan every website instead of configured domains only
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Accounts</h2>
+        <p class="hint">Use labels for multiple email accounts or recruiting profiles.</p>
+        <textarea id="accounts" rows="4" spellcheck="false"></textarea>
+      </section>
+
+      <section class="panel">
+        <h2>Recruiting Sites</h2>
+        <p class="hint">One domain per line. Matching subdomains are included.</p>
+        <textarea id="scanDomains" rows="8" spellcheck="false"></textarea>
+      </section>
+
+      <section class="panel">
+        <h2>Status Rules</h2>
+        <p class="hint">Edit as JSON. Each status has an id, label, and list of phrases.</p>
+        <textarea id="statuses" rows="18" spellcheck="false"></textarea>
+      </section>
+
+      <section class="buttonRow">
+        <button id="save">Save settings</button>
+        <button id="reset">Reset defaults</button>
+        <button id="exportJson">Export backup</button>
+        <label class="importButton">
+          Import backup
+          <input id="importJson" type="file" accept="application/json">
+        </label>
+      </section>
+
+      <div id="message" role="status"></div>
+    </main>
+    <script src="parser.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

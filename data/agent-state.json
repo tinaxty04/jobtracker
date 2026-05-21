@@ -1,0 +1,142 @@
+{
+  "applications": [
+    {
+      "company": "Acme AI",
+      "role": "New Grad Software Engineer",
+      "jobDescription": "AI platform backend internship",
+      "status": "applied",
+      "events": [],
+      "statusLabel": "applied",
+      "date": "2026-05-21"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec_2100615994",
+      "source": "SimplifyJobs",
+      "company": "NVIDIA",
+      "role": "Software Engineer New Grad 🎓",
+      "location": "Remote in USASanta Clara, CA",
+      "datePosted": "1d",
+      "applicationLink": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Software-Engineer--AI-and-DL-Kernel-Libraries---New-College-Grad-2026_JR2018473?utm_source=Simplify&ref=Simplify",
+      "description": "Software Engineer New Grad 🎓 at NVIDIA. Location: Remote in USASanta Clara, CA. Posted: 1d.",
+      "tags": [
+        "newgrad",
+        "remote"
+      ],
+      "raw": "🔥 NVIDIA | Software Engineer New Grad 🎓 | Remote in USASanta Clara, CA |  | 1d",
+      "fullDescription": "",
+      "score": 100,
+      "keywordMatches": [
+        "software",
+        "engineer",
+        "new",
+        "grad"
+      ],
+      "rejectReasons": [],
+      "keep": true,
+      "coverLetter": "Dear NVIDIA team,\n\nI am applying for the Software Engineer New Grad 🎓 role because it closely matches the work I have been pursuing across my recent applications: software, engineer, new, grad. What stands out to me is the chance to contribute as an early-career engineer in a role where I can learn quickly while still being useful from day one.\n\nMy background and application history point toward hands-on software engineering roles, especially where clear execution, product awareness, and technical curiosity matter. I would bring that same focus to NVIDIA: understanding the team’s priorities, ramping on the codebase, and turning ambiguous requirements into reliable shipped work.\n\nI would be excited to discuss how my experience maps to this role and where I could contribute most immediately.\n\nBest,\nTianyi",
+      "coverLetterModel": "local-template"
+    },
+    {
+      "id": "rec_2057888510",
+      "source": "SimplifyJobs",
+      "company": "Realm",
+      "role": "Software Engineer - New Grad 🇺🇸",
+      "location": "Remote in US",
+      "datePosted": "1mo",
+      "applicationLink": "https://jobs.ashbyhq.com/realmalliance/56d8b433-31ad-43a2-997e-b8538f5f2c9f?utm_source=Simplify&ref=Simplify",
+      "description": "Software Engineer - New Grad 🇺🇸 at Realm. Location: Remote in US. Posted: 1mo. Software Engineer - New Grad @ Realm You need to enable JavaScript to run this app.",
+      "tags": [
+        "newgrad",
+        "remote"
+      ],
+      "raw": "Realm | Software Engineer - New Grad 🇺🇸 | Remote in US |  | 1mo",
+      "fullDescription": "Software Engineer - New Grad @ Realm You need to enable JavaScript to run this app.",
+      "score": 90,
+      "keywordMatches": [
+        "software",
+        "engineer",
+        "new",
+        "grad"
+      ],
+      "rejectReasons": [],
+      "keep": true,
+      "coverLetter": "Dear Realm team,\n\nI am applying for the Software Engineer - New Grad 🇺🇸 role because it closely matches the work I have been pursuing across my recent applications: software, engineer, new, grad. What stands out to me is the chance to contribute as an early-career engineer in a role where I can learn quickly while still being useful from day one.\n\nMy background and application history point toward hands-on software engineering roles, especially where clear execution, product awareness, and technical curiosity matter. I would bring that same focus to Realm: understanding the team’s priorities, ramping on the codebase, and turning ambiguous requirements into reliable shipped work.\n\nI would be excited to discuss how my experience maps to this role and where I could contribute most immediately.\n\nBest,\nTianyi",
+      "coverLetterModel": "local-template"
+    },
+    {
+      "id": "rec_1821685087",
+      "source": "SimplifyJobs",
+      "company": "Abnormal Security",
+      "role": "Software Engineer 1 - Dev Accelerator",
+      "location": "Remote in USA",
+      "datePosted": "24d",
+      "applicationLink": "https://abnormal.ai/careers/jobs/7697216003?gh_jid=7697216003&utm_source=Simplify&ref=Simplify",
+      "description": "Software Engineer 1 - Dev Accelerator at Abnormal Security. Location: Remote in USA. Posted: 24d.",
+      "tags": [
+        "remote"
+      ],
+      "raw": "Abnormal Security | Software Engineer 1 - Dev Accelerator | Remote in USA |  | 24d",
+      "score": 74,
+      "keywordMatches": [
+        "software",
+        "engineer"
+      ],
+      "rejectReasons": [],
+      "keep": true,
+      "coverLetter": "Dear Abnormal Security team,\n\nI am applying for the Software Engineer 1 - Dev Accelerator role because it closely matches the work I have been pursuing across my recent applications: software, engineer. What stands out to me is the chance to contribute as an early-career engineer in a role where I can learn quickly while still being useful from day one.\n\nMy background and application history point toward hands-on software engineering roles, especially where clear execution, product awareness, and technical curiosity matter. I would bring that same focus to Abnormal Security: understanding the team’s priorities, ramping on the codebase, and turning ambiguous requirements into reliable shipped work.\n\nI would be excited to discuss how my experience maps to this role and where I could contribute most immediately.\n\nBest,\nTianyi",
+      "coverLetterModel": "local-template"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "rec_544034288",
+      "type": "job_recommendation",
+      "title": "NVIDIA - Software Engineer New Grad 🎓",
+      "body": "100% fit. software, engineer, new, grad",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Software-Engineer--AI-and-DL-Kernel-Libraries---New-College-Grad-2026_JR2018473?utm_source=Simplify&ref=Simplify",
+      "score": 100,
+      "createdAt": "2026-05-21T20:12:41.484Z",
+      "read": false
+    },
+    {
+      "id": "rec_466554669",
+      "type": "job_recommendation",
+      "title": "Realm - Software Engineer - New Grad 🇺🇸",
+      "body": "90% fit. software, engineer, new, grad",
+      "url": "https://jobs.ashbyhq.com/realmalliance/56d8b433-31ad-43a2-997e-b8538f5f2c9f?utm_source=Simplify&ref=Simplify",
+      "score": 90,
+      "createdAt": "2026-05-21T20:12:41.484Z",
+      "read": false
+    },
+    {
+      "id": "rec_351264025",
+      "type": "job_recommendation",
+      "title": "Abnormal Security - Software Engineer 1 - Dev Accelerator",
+      "body": "74% fit. software, engineer",
+      "url": "https://abnormal.ai/careers/jobs/7697216003?gh_jid=7697216003&utm_source=Simplify&ref=Simplify",
+      "score": 74,
+      "createdAt": "2026-05-21T20:12:41.484Z",
+      "read": false
+    }
+  ],
+  "resumeText": "software engineer backend ai react python",
+  "chat": [
+    {
+      "role": "user",
+      "content": "new grad swe roles only"
+    }
+  ],
+  "preferences": {
+    "keywords": "software engineer, backend, AI, new grad",
+    "location": "Remote",
+    "country": "United States",
+    "yoe": "Intern/New grad",
+    "datePosted": "30",
+    "customSources": "",
+    "gmailApiLookback": "6"
+  },
+  "lastRecommendationRunAt": "2026-05-21T20:12:41.484Z",
+  "lastRecommendationReason": "manual"
+}

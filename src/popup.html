@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Tracker</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Applications</h1>
+          <p id="summary">No applications yet</p>
+        </div>
+        <button id="scanNow" class="iconButton" title="Scan current page" aria-label="Scan current page">↻</button>
+      </header>
+
+      <section class="controls" aria-label="Tracker controls">
+        <label>
+          Account
+          <select id="activeAccount"></select>
+        </label>
+        <label>
+          Filter
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+          </select>
+        </label>
+        <label>
+          Gmail pull
+          <select id="gmailLookback">
+            <option value="3">3 months</option>
+            <option value="6">6 months</option>
+            <option value="12">1 year</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="actions">
+        <button id="pullGmail">Pull Gmail</button>
+        <button id="addManual">Add manually</button>
+        <button id="sendWebapp">Send data</button>
+        <button id="openWebapp">Webapp</button>
+        <button id="openOptions">Settings</button>
+      </section>
+
+      <form id="manualForm" class="manualForm" hidden>
+        <input id="companyInput" placeholder="Company" required>
+        <input id="roleInput" placeholder="Role" required>
+        <select id="statusInput"></select>
+        <button type="submit">Save</button>
+      </form>
+
+      <div id="emptyState" class="emptyState">
+        Open Gmail, Outlook, LinkedIn, Greenhouse, Lever, Workday, or another configured recruiting site and click scan.
+      </div>
+
+      <section id="applicationList" class="applicationList" aria-live="polite"></section>
+    </main>
+    <script src="parser.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

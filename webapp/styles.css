@@ -1,0 +1,651 @@
+:root {
+  color-scheme: light;
+  --ink: #182026;
+  --muted: #66727b;
+  --line: #ded8ea;
+  --paper: #ffffff;
+  --canvas: #f7f4fb;
+  --green: #8f7be8;
+  --blue: #7b8edc;
+  --gold: #b67a2a;
+  --red: #b2463e;
+  --violet: #8f7be8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 1080px;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+.importData {
+  min-height: 38px;
+  border: 1px solid #b9c3c1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover,
+.importData:hover {
+  border-color: var(--violet);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #c7d0cf;
+  border-radius: 8px;
+  padding: 10px 11px;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.appShell {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 22px 16px;
+  border-right: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: white;
+  font-weight: 800;
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand span {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+nav {
+  display: grid;
+  gap: 6px;
+}
+
+nav a {
+  border-radius: 8px;
+  padding: 10px 11px;
+  color: #364249;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  background: #efeafd;
+  color: #4f3fa0;
+}
+
+main {
+  padding: 22px;
+}
+
+.pageView {
+  display: none;
+}
+
+.pageView.active {
+  display: block;
+}
+
+.pageView.twoColumn.active {
+  display: grid;
+}
+
+.pageView.panel.active {
+  display: block;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0ebff 100%);
+}
+
+.profileBox {
+  display: grid;
+  gap: 5px;
+  min-width: 220px;
+  padding: 12px;
+  border: 1px solid #ddd5f2;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.profileBox span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.eyebrow {
+  margin-bottom: 10px;
+  color: var(--violet);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 740px;
+  font-size: 44px;
+  line-height: 1.04;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+p {
+  margin-top: 5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.quickAdd {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.quickAdd form {
+  display: grid;
+  gap: 9px;
+}
+
+.quickAdd button,
+#refreshRecommendations,
+#saveResume {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.shortcutGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shortcutGrid a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  background: #ffffff;
+  color: #4f3fa0;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.metricsGrid article,
+.panel,
+.chartPanel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.metricsGrid article {
+  padding: 16px;
+}
+
+.metricsGrid span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.metricsGrid strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.chartPanel,
+.panel {
+  margin-bottom: 18px;
+  padding: 18px;
+}
+
+.chartPanel {
+  overflow-x: auto;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.sectionHeader select,
+.searchInput {
+  max-width: 240px;
+}
+
+#waveChart {
+  width: 100%;
+  min-width: 980px;
+  height: 520px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  align-self: center;
+}
+
+.applied {
+  background: var(--violet);
+}
+
+.interview {
+  background: var(--blue);
+}
+
+.noResponse {
+  background: var(--gold);
+}
+
+.rejected {
+  background: var(--red);
+}
+
+.offer {
+  background: #a891f0;
+}
+
+.twoColumn {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.75fr);
+  gap: 18px;
+}
+
+.applicationList,
+.recommendationList,
+.linkFinder,
+.chatHistory {
+  display: grid;
+  gap: 10px;
+}
+
+.appTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.appTabs button {
+  min-height: 32px;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.appTabs button.active {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #ffffff;
+}
+
+.applicationCard,
+.recommendationCard,
+.linkCard,
+.message {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px;
+  background: #fbfcfb;
+}
+
+.coverLetter {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #ded8ea;
+  border-radius: 8px;
+  background: #fbf9ff;
+  color: #38414a;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.titleBlock strong {
+  display: block;
+  font-size: 15px;
+}
+
+.titleBlock span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pill {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: #e9efeb;
+  color: #4f3fa0;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pill.rejected {
+  background: #f6e4e1;
+  color: #8d3029;
+}
+
+.pill.no_response {
+  background: #f6ecd8;
+  color: #825611;
+}
+
+.pill.interview,
+.pill.oa,
+.pill.round_1,
+.pill.round_2,
+.pill.round_3,
+.pill.round_4,
+.pill.round_5,
+.pill.round_6 {
+  background: #e3edf4;
+  color: #28516d;
+}
+
+.pill.offer,
+.pill.accepted {
+  background: #def1e8;
+  color: #4f3fa0;
+}
+
+.pill.declined,
+.pill.withdrew {
+  background: #f6ecd8;
+  color: #825611;
+}
+
+.cardMeta,
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nextAction,
+.jobSnippet {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.nextAction {
+  color: #28516d;
+  font-weight: 750;
+}
+
+.jobSnippet {
+  color: #536069;
+}
+
+.cardActions a,
+.linkCard a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cardActions .recommendedApply {
+  color: #4f3fa0;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filters label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.providerRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 12px;
+  color: #4b5961;
+  font-size: 13px;
+}
+
+.providerRow label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.providerRow input {
+  width: auto;
+}
+
+.scoreBar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf0ef;
+}
+
+.scoreBar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+}
+
+.chatPanel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 520px;
+}
+
+.chatHistory {
+  align-content: start;
+  max-height: 410px;
+  overflow: auto;
+  margin: 12px 0;
+}
+
+.message.user {
+  justify-self: end;
+  max-width: 82%;
+  background: #efeafd;
+}
+
+.message.assistant {
+  justify-self: start;
+  max-width: 88%;
+}
+
+.chatForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  gap: 8px;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.gmailSync {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 140px max-content max-content;
+  gap: 10px;
+  align-items: end;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfb;
+}
+
+.gmailSync h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.gmailSync label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.importData input {
+  display: none;
+}
+
+.finePrint {
+  max-width: 840px;
+  font-size: 13px;
+}
+
+code {
+  border-radius: 6px;
+  padding: 2px 5px;
+  background: #efeafd;
+}
+
+@media (max-width: 1180px) {
+  body {
+    min-width: 980px;
+  }
+
+  .appShell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    height: auto;
+  }
+
+  .metricsGrid,
+  .twoColumn,
+  .pageHeader,
+  .shortcutGrid,
+  .gmailSync,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JobTracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="appShell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brandMark">JT</div>
+          <div>
+            <strong>JobTracker</strong>
+            <span>Application intelligence</span>
+          </div>
+        </div>
+        <nav>
+          <a href="#dashboard" class="active">Dashboard</a>
+          <a href="#applications">Applications</a>
+          <a href="#recommendations">Recommended Jobs</a>
+          <a href="#resume">Resume & Chat</a>
+          <a href="#settings">Settings</a>
+        </nav>
+      </aside>
+
+      <main>
+        <section id="dashboard" class="pageView active">
+          <div class="pageHeader">
+            <div>
+              <div class="eyebrow">Live application map</div>
+              <h1>Application Flow</h1>
+              <p>Track every application, follow-up, and next move from one cockpit.</p>
+            </div>
+            <div class="profileBox">
+              <strong id="profileName">Guest profile</strong>
+              <span id="profileEmail">Sign in to save a profile</span>
+              <button id="googleSignin">Sign in with Google</button>
+            </div>
+          </div>
+
+          <section class="chartPanel">
+            <div class="sectionHeader">
+              <div>
+                <h2>Application Flow</h2>
+                <p>Pipeline movement from applications into rounds, ghosted/no-response, rejections, and final outcomes.</p>
+              </div>
+              <select id="chartWindow">
+                <option value="flow" selected>Flow view</option>
+                <option value="timeline">Timeline view</option>
+              </select>
+            </div>
+            <canvas id="waveChart" width="1300" height="540"></canvas>
+            <div class="legend">
+              <span class="dot applied"></span> Applied
+              <span class="dot interview"></span> Rounds / OA
+              <span class="dot noResponse"></span> No response
+              <span class="dot rejected"></span> Rejected
+              <span class="dot offer"></span> Offer
+            </div>
+          </section>
+
+          <section class="quickAdd">
+            <h2>Quick capture</h2>
+            <form id="applicationForm">
+              <input id="company" placeholder="Company" required>
+              <input id="role" placeholder="Role" required>
+              <select id="status">
+                <option value="applied">Applied</option>
+                <option value="oa">OA</option>
+                <option value="round_1">1st round</option>
+                <option value="round_2">2nd round</option>
+                <option value="round_3">3rd round</option>
+                <option value="round_4">4th round</option>
+                <option value="round_5">5th round</option>
+                <option value="round_6">6th round</option>
+                <option value="no_response">No response</option>
+                <option value="rejected">Rejected</option>
+                <option value="offer">Offer</option>
+                <option value="accepted">Accepted</option>
+                <option value="declined">Declined</option>
+                <option value="withdrew">Withdrew</option>
+              </select>
+              <input id="date" type="date" required>
+              <input id="sourceUrl" placeholder="Email/application link">
+              <textarea id="jobDescription" rows="3" placeholder="Job description, qualifications, OA deadline, or next-step notes"></textarea>
+              <button type="submit">Add application</button>
+            </form>
+          </section>
+
+          <section class="metricsGrid" aria-label="Application metrics">
+            <article><span>Total</span><strong id="metricTotal">0</strong></article>
+            <article><span>Interview rounds</span><strong id="metricInterviews">0</strong></article>
+            <article><span>OAs</span><strong id="metricOa">0</strong></article>
+            <article><span>No response</span><strong id="metricNoResponse">0</strong></article>
+            <article><span>Rejections</span><strong id="metricRejected">0</strong></article>
+          </section>
+
+          <section class="shortcutGrid">
+            <a href="#applications">Go to Applications</a>
+            <a href="#recommendations">Go to Recommended Jobs</a>
+            <a href="#resume">Go to Resume & Chat</a>
+          </section>
+        </section>
+
+        <section id="applications" class="pageView twoColumn">
+          <div class="panel">
+            <div class="sectionHeader">
+              <div>
+                <h2>Applications</h2>
+                <p>Active/no-response applications are shown first. Progression updates move into Next steps; rejections move to Archived.</p>
+              </div>
+              <input id="applicationSearch" class="searchInput" placeholder="Search company, role, status">
+            </div>
+            <div class="appTabs" role="tablist" aria-label="Application groups">
+              <button class="active" data-app-tab="active">Active</button>
+              <button data-app-tab="next">Next steps</button>
+              <button data-app-tab="archived">Archived</button>
+            </div>
+            <div id="applicationList" class="applicationList"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Navigation Finder</h2>
+            <p>Find company, job description, and application portal links for selected roles.</p>
+            <div id="linkFinder" class="linkFinder"></div>
+          </div>
+        </section>
+
+        <section id="recommendations" class="pageView panel">
+          <div class="sectionHeader">
+            <div>
+              <h2>Recommended Jobs</h2>
+              <p id="agentStatus">Backend agent matches against application history, resume, chat context, job descriptions, and location scope.</p>
+            </div>
+            <button id="refreshRecommendations">Run agent now</button>
+          </div>
+          <div class="filters">
+            <label>Target role keywords<input id="targetKeywords" placeholder="AI intern, software engineer, backend"></label>
+            <label>City / state<input id="targetLocation" placeholder="New York, Remote, San Francisco"></label>
+            <label>Country<input id="targetCountry" placeholder="United States" required></label>
+            <label>YOE<select id="targetYoe"><option>Intern/New grad</option><option>0-1</option><option>1-3</option><option>3+</option></select></label>
+            <label>Date posted<select id="datePosted"><option value="1">Last day</option><option value="3">3 days</option><option value="7" selected>1 week</option><option value="30">1 month</option><option value="90">3 months</option><option value="9999">All</option></select></label>
+          </div>
+          <div class="providerRow">
+            <label><input type="checkbox" checked data-provider="simplify"> SimplifyJobs GitHub</label>
+            <label><input type="checkbox" data-provider="linkedin"> LinkedIn API</label>
+            <label><input type="checkbox" data-provider="ziprecruiter"> ZipRecruiter</label>
+            <label><input type="checkbox" data-provider="glassdoor"> Glassdoor</label>
+            <label><input type="checkbox" data-provider="handshake"> Handshake</label>
+          </div>
+          <textarea id="customSources" rows="3" placeholder="Custom URLs, one per line. GitHub README URLs work best in this version."></textarea>
+          <div id="recommendationList" class="recommendationList"></div>
+        </section>
+
+        <section id="resume" class="pageView twoColumn">
+          <div class="panel">
+            <h2>Resume Knowledge</h2>
+            <p>Upload or paste resume text. It stays in this browser and is used for matching and chat context.</p>
+            <input id="resumeUpload" type="file" accept=".txt,.md,.pdf,.doc,.docx">
+            <textarea id="resumeText" rows="14" placeholder="Paste resume text here for best local matching."></textarea>
+            <input id="pastGptLink" placeholder="Past ChatGPT share link or notes URL for prior context">
+            <button id="saveResume">Save resume context</button>
+          </div>
+          <div class="panel chatPanel">
+            <h2>Application Agent</h2>
+            <div id="chatHistory" class="chatHistory"></div>
+            <form id="chatForm" class="chatForm">
+              <input id="chatInput" placeholder="Ask for a cover letter, resume edits, or role fit analysis">
+              <button type="submit">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="settings" class="pageView panel">
+          <h2>Data & Deployment</h2>
+          <div class="gmailSync">
+            <div>
+              <h3>Gmail API Sync</h3>
+              <p id="gmailStatus">Checking Gmail connection...</p>
+            </div>
+            <label>Lookback
+              <select id="gmailApiLookback">
+                <option value="3">3 months</option>
+                <option value="6" selected>6 months</option>
+                <option value="12">1 year</option>
+              </select>
+            </label>
+            <button id="connectGmail">Connect Gmail</button>
+            <button id="syncGmail">Sync Gmail</button>
+          </div>
+          <div class="settingsGrid">
+            <button id="exportData">Export data</button>
+            <label class="importData">Import data<input id="importData" type="file" accept="application/json"></label>
+            <button id="requestNotifications">Enable alerts</button>
+            <button id="clearData">Clear local data</button>
+          </div>
+          <p class="finePrint">For OpenAI chat, start the server with <code>OPENAI_API_KEY=...</code>. For LinkedIn, Glassdoor, ZipRecruiter, and Handshake, add official API credentials or permitted feed URLs before enabling production alerts.</p>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
